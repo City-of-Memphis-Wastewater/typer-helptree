@@ -48,22 +48,17 @@ class UniversalEncoder(json.JSONEncoder):
     A general-purpose JSON encoder that handles Enums,
     objects with __str__ methods, and other non-serializable types.
     """
+    def default(self, o: Any) -> Any:
+        if isinstance(o, Enum):
+            return o.value
 
-    def default(self, obj):
-        # 1. Handle Enums (Return the raw value like 'console')
-        if isinstance(obj, Enum):
-            return obj.value
+        if isinstance(o, type):
+            return o.__name__
 
-        # 2. Handle types/classes (Return the name like 'Choice' or 'Path')
-        if isinstance(obj, type):
-            return obj.__name__
-
-        # 3. Fallback: If it can be a string, make it a string
         try:
-            return super().default(obj)
+            return super().default(o)
         except TypeError:
-            return str(obj)
-
+            return str(o)
 
 # --- Export Functionality ---
 
@@ -145,9 +140,8 @@ def get_default_output_dir(use_assets: bool = False) -> Path:
     dest.mkdir(parents=True, exist_ok=True)
     return dest
 
-
 def get_friendly_path(full_path: Path) -> str:
-    """Returns absolute path on Windows or tilde-shortened path on Unix."""
+    """Return an absolute Windows path or a tilde-shortened Unix path."""
     if pyhabitat.on_windows():
         return str(full_path.resolve())
 
@@ -155,10 +149,10 @@ def get_friendly_path(full_path: Path) -> str:
         home = Path.home()
         if full_path.is_relative_to(home):
             return f"~{os.sep}{full_path.relative_to(home)}"
-    except Exception:
-        export_help_json(data, app_name, version, export_path)
-    return str(full_path)
+    except (OSError, ValueError):
+        pass
 
+    return str(full_path.resolve())
 
 def get_export_path() -> Path:
     return HELPTREE_HOME
