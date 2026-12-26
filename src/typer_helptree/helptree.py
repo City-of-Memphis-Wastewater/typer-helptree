@@ -147,6 +147,8 @@ def build_help_tree(click_command: click.Command, tree_node: Tree, ctx: click.Co
         # Render commands first
         for cmd_name in command_names:
             cmd = click_command.get_command(local_ctx, cmd_name)
+            if cmd is None:
+                continue
             raw_help = cmd.help or ""
             full_description = (
                 raw_help.splitlines()[0].strip() if raw_help else "No description available."
@@ -163,6 +165,8 @@ def build_help_tree(click_command: click.Command, tree_node: Tree, ctx: click.Co
         # Render sub-apps second
         for cmd_name in group_names:
             cmd = click_command.get_command(local_ctx, cmd_name)
+            if cmd is None:
+                continue
             raw_help = cmd.help or ""
             full_description = (
                 raw_help.splitlines()[0].strip() if raw_help else "No description available."
