@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import logging
 from enum import Enum
-from typing import Any, Dict, TypeGuard
+from typing import Any, Dict, Optional, TypeGuard
 
 import click
 from rich.tree import Tree
@@ -123,16 +123,12 @@ def build_help_tree(click_command: click.Command, tree_node: Tree, ctx: click.Co
 
             cmd = click_command.get_command(local_ctx, cmd_name)
 
-            # ---
-            # if not cmd or cmd.name == "helptree":
-            #    continue
-
             if cmd is None:
-                logger.warning(
-                    "helptree: get_command(%s) returned None under %s",
-                    cmd_name,
-                    click_command.name,
-                )
+                # logger.warning(
+                #    "helptree: get_command(%s) returned None under %s",
+                #    cmd_name,
+                #    click_command.name,
+                # )
                 continue
 
             if cmd.name == "helptree":
@@ -192,7 +188,9 @@ def build_help_tree(click_command: click.Command, tree_node: Tree, ctx: click.Co
 
 
 def build_help_data(
-    click_command: click.Command, ctx: click.Context, version: str = None
+    click_command: click.Command,
+    ctx: click.Context,
+    version: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Recursively builds a dictionary for JSON export, utilizing _get_param_data."""
 

@@ -7,7 +7,7 @@ import importlib.resources as resources
 import logging
 import shutil
 import sys
-from importlib.resources.abc import Traversable
+from importlib.abc import Traversable
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
@@ -53,7 +53,7 @@ def ensure_data_files_for_build():
     ensure_package_readme(PROJECT_ROOT, PROJECT_ROOT)
 
 
-def get_data_root() -> Traversible:
+def get_data_root() -> Traversable:
     """
     Returns the path to the 'data' directory bundled with package.
     """
