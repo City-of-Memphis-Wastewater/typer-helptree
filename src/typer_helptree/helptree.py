@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import logging
 from enum import Enum
-from typing import Any, Dict, List
+from typing import Any, Dict, TypeGuard
 
 import click
 from rich.tree import Tree
@@ -15,45 +15,33 @@ from rich.tree import Tree
 logger = logging.getLogger(__name__)
 # logger.setLevel(logging.DEBUG)
 
-
-def _get_param_data_(param: click.Parameter) -> Dict[str, Any]:
-    """
-    Extracts raw metadata from a Click parameter for JSON export.
-    Uses original logic to handle default values and sentinel values.
-    """
-    return {
-        "name": param.name,
-        "opts": getattr(param, "opts", []),
-        "help": getattr(param, "help", ""),
-        "default": str(param.default) if param.default not in (None, click.core.UNSET) else None,
-    }
-
-
 def _get_param_data(param: click.Parameter) -> Dict[str, Any]:
-    """Extracts detailed metadata from a Click parameter."""
+    """Extract parameter metadata using Click's public interfaces."""
 
-    # Handle the default value safely
     default_val = param.default
+
     if isinstance(default_val, Enum):
         default_val = default_val.value
     elif default_val is not None and not isinstance(
         default_val, (str, int, float, bool, list, dict)
     ):
-        default_val = str(default_val)
+        if type(default_val).__name__ == "Sentinel":
+            default_val = None
+        else:
+            default_val = str(default_val)
 
     return {
         "name": param.name,
-        "opts": param.opts,
-        "secondary_opts": param.secondary_opts,
+        "opts": getattr(param, "opts", []),
+        "secondary_opts": getattr(param, "secondary_opts", []),
         "type": str(param.type),
         "required": param.required,
-        "default": default_val,  # Now safe for Enums/Objects
-        "help": param.help or "",
+        "default": default_val,
+        "help": getattr(param, "help", "") or "",
         "hidden": getattr(param, "hidden", False),
         "is_flag": getattr(param, "is_flag", False),
         "envvar": param.envvar,
     }
-
 
 def _format_param_label(param: click.Parameter) -> str:
     """Format a Click parameter for display in a Rich tree."""
