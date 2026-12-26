@@ -15,6 +15,7 @@ from rich.tree import Tree
 logger = logging.getLogger(__name__)
 # logger.setLevel(logging.DEBUG)
 
+
 def _get_param_data(param: click.Parameter) -> Dict[str, Any]:
     """Extract parameter metadata using Click's public interfaces."""
 
@@ -42,6 +43,7 @@ def _get_param_data(param: click.Parameter) -> Dict[str, Any]:
         "is_flag": getattr(param, "is_flag", False),
         "envvar": param.envvar,
     }
+
 
 def _format_param_label(param: click.Parameter) -> str:
     """Format a Click parameter for display in a Rich tree."""
@@ -264,9 +266,7 @@ def build_help_data(
                 continue
 
             child_ctx = make_context(cmd, ctx)
-            node_data["subcommands"].append(
-                build_help_data(cmd, child_ctx)
-            )
+            node_data["subcommands"].append(build_help_data(cmd, child_ctx))
 
         for cmd_name in group_names:
             cmd = click_command.get_command(ctx, cmd_name)
@@ -274,11 +274,10 @@ def build_help_data(
                 continue
 
             child_ctx = make_context(cmd, ctx)
-            node_data["subcommands"].append(
-                build_help_data(cmd, child_ctx)
-            )
+            node_data["subcommands"].append(build_help_data(cmd, child_ctx))
 
     return node_data
+
 
 def is_group(cmd: click.Command) -> TypeGuard[click.Group]:
     """Return whether a Click command supports child commands."""

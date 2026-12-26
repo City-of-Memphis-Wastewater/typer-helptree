@@ -59,7 +59,7 @@ def add_typer_helptree(app, console, version: str = "unknown", hidden: bool = Tr
             raise RuntimeError("The helptree command has no parent context.")
 
         root_command = ctx.parent.command
-app_name = root_command.name or "app"
+        app_name = root_command.name or "app"
 
         app_tree = Tree(f"[bold blue]{app_name}[/bold blue] (v{version})", guide_style="cyan")
 
@@ -110,9 +110,7 @@ app_name = root_command.name or "app"
                         version=version,
                         extension="svg",
                     )
-                    console_stderr.print(
-                        f"Updated {len(targets_success)} target file(s)."
-                    )
+                    console_stderr.print(f"Updated {len(targets_success)} target file(s).")
                 except Exception as e:
                     console_stderr.print(f"Target file update failed: {e}")
             else:

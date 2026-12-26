@@ -7,6 +7,7 @@ import importlib.resources as resources
 import logging
 import shutil
 import sys
+from importlib.resources.abc import Traversable
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
@@ -52,17 +53,12 @@ def ensure_data_files_for_build():
     ensure_package_readme(PROJECT_ROOT, PROJECT_ROOT)
 
 
-def get_data_root() -> Path:
+def get_data_root() -> Traversible:
     """
     Returns the path to the 'data' directory bundled with package.
-    Works for both source code and installed package.
     """
-    try:
-        # Python ≥3.9: use importlib.resources.files
-        return resources.files(APP_DIR) / "data"
-    except Exception:
-        # Fallback: assume running from source
-        return Path(__file__).resolve().parent / "data"
+    # Python ≥3.9: use importlib.resources.files
+    return resources.files(APP_DIR) / "data"
 
 
 if __name__ == "__main__":

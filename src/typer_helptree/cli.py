@@ -117,7 +117,7 @@ def docs_command(
         try:
             license_path = files(f"{APP_DIR}.data") / "LICENSE"
             license_text = license_path.read_text(encoding="utf-8")
-            console.print(f"\n[bold green]=== LICENSE ===[/bold green]")
+            console.print("\n[bold green]=== LICENSE ===[/bold green]")
             console.print(license_text, highlight=False)
 
         except FileNotFoundError:
@@ -133,7 +133,7 @@ def docs_command(
             readme_text = readme_path.read_text(encoding="utf-8")
 
             # Using rich's Panel can frame the readme text nicely
-            console.print(f"\n[bold green]=== README ===[/bold green]")
+            console.print("\n[bold green]=== README ===[/bold green]")
             console.print(readme_text, highlight=False)
 
         except FileNotFoundError:

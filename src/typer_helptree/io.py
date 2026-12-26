@@ -48,6 +48,7 @@ class UniversalEncoder(json.JSONEncoder):
     A general-purpose JSON encoder that handles Enums,
     objects with __str__ methods, and other non-serializable types.
     """
+
     def default(self, o: Any) -> Any:
         if isinstance(o, Enum):
             return o.value
@@ -59,6 +60,7 @@ class UniversalEncoder(json.JSONEncoder):
             return super().default(o)
         except TypeError:
             return str(o)
+
 
 # --- Export Functionality ---
 
@@ -140,6 +142,7 @@ def get_default_output_dir(use_assets: bool = False) -> Path:
     dest.mkdir(parents=True, exist_ok=True)
     return dest
 
+
 def get_friendly_path(full_path: Path) -> str:
     """Return an absolute Windows path or a tilde-shortened Unix path."""
     if pyhabitat.on_windows():
@@ -153,6 +156,7 @@ def get_friendly_path(full_path: Path) -> str:
         pass
 
     return str(full_path.resolve())
+
 
 def get_export_path() -> Path:
     return HELPTREE_HOME
