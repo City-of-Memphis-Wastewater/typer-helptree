@@ -55,8 +55,11 @@ def add_typer_helptree(app, console, version: str = "unknown", hidden: bool = Tr
         ),
     ):
         # Ensure we use ctx.parent.command to get the main app's root command
+        if ctx.parent is None:
+            raise RuntimeError("The helptree command has no parent context.")
+
         root_command = ctx.parent.command
-        app_name = root_command.name or "app"
+app_name = root_command.name or "app"
 
         app_tree = Tree(f"[bold blue]{app_name}[/bold blue] (v{version})", guide_style="cyan")
 
@@ -98,7 +101,8 @@ def add_typer_helptree(app, console, version: str = "unknown", hidden: bool = Tr
 
         if update_target:
             if export_svg and output_dir:
-                update_target_set = set(update_target)
+                update_target_set = {str(path) for path in update_target}
+
                 try:
                     targets_success = updating_target_file_references(
                         targets=update_target_set,
@@ -106,11 +110,13 @@ def add_typer_helptree(app, console, version: str = "unknown", hidden: bool = Tr
                         version=version,
                         extension="svg",
                     )
-                    # console_stderr.print(f"Target files updated: {targets_success}")
+                    console_stderr.print(
+                        f"Updated {len(targets_success)} target file(s)."
+                    )
                 except Exception as e:
                     console_stderr.print(f"Target file update failed: {e}")
             else:
-                # Clarify the expectation, though this is a maintenance risk. #maintenancerisk
                 console_stderr.print(
-                    "No targets updated; the `--output-dir` flag and the `--export-svg` flag are expected for this."
+                    "No targets updated; --output-dir and --export-svg "
+                    "are required for this operation."
                 )

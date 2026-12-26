@@ -258,15 +258,25 @@ def build_help_data(
         command_names.sort()
         group_names.sort()
 
-        # Commands first
         for cmd_name in command_names:
             cmd = click_command.get_command(ctx, cmd_name)
-            node_data["subcommands"].append(build_help_data(cmd, ctx))
+            if cmd is None:
+                continue
 
-        # Sub-apps second
+            child_ctx = make_context(cmd, ctx)
+            node_data["subcommands"].append(
+                build_help_data(cmd, child_ctx)
+            )
+
         for cmd_name in group_names:
             cmd = click_command.get_command(ctx, cmd_name)
-            node_data["subcommands"].append(build_help_data(cmd, ctx))
+            if cmd is None:
+                continue
+
+            child_ctx = make_context(cmd, ctx)
+            node_data["subcommands"].append(
+                build_help_data(cmd, child_ctx)
+            )
 
     return node_data
 
