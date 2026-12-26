@@ -50,23 +50,33 @@ def _get_param_data(param: click.Parameter) -> Dict[str, Any]:
 def _format_param_label(param: click.Parameter) -> str:
     """
     Formats a Click parameter into a colorized string for the Rich tree.
-    Preserves the 'human_readable_name' for Arguments and '-' check for Options.
+
+    Uses Click's public parameter attributes for compatibility with
+    different Typer and Click versions.
     """
-    is_option = hasattr(param, 'opts') and param.opts and param.opts[0].startswith('-')
-    
+    is_option = isinstance(param, click.Option)
+
     if is_option:
         flag_names = " / ".join(param.opts)
-        default_value = getattr(param, 'default', None)
-        
+
+        default_value = param.default
         default_str = ""
+
         if default_value not in (None, click.core.UNSET):
             default_str = f" [dim](default: {default_value})[/dim]"
-            
-        return f"[green]{flag_names}[/green]: [dim]{param.help or ''}[/dim]{default_str}"
-    
-    # Handling Positional Arguments
-    arg_name = param.human_readable_name.upper()
-    return f"[magenta]ARG: {arg_name}[/magenta]: [dim]{param.help or ''}[/dim]"
+
+        return (
+            f"[green]{flag_names}[/green]: "
+            f"[dim]{param.help or ''}[/dim]{default_str}"
+        )
+
+    # Handling positional arguments
+    arg_name = (param.name or "argument").upper()
+
+    return (
+        f"[magenta]ARG: {arg_name}[/magenta]: "
+        f"[dim]{param.help or ''}[/dim]"
+    )
 
 def _add_parameters_to_node(click_command: click.Command, tree_node: Tree) -> None:
     """Extracts parameters and appends them to the Rich tree node."""
