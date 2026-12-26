@@ -270,10 +270,14 @@ def build_help_data(
 
     return node_data
 
+def is_group(cmd: click.Command) -> TypeGuard[click.Group]:
+    """Return whether a Click command supports child commands."""
+    return isinstance(cmd, click.Group)
 
-def is_group(cmd) -> bool:
-    return callable(getattr(cmd, "list_commands", None))
 
-
-def make_context(cmd, parent=None):
-    return type(cmd).context_class(cmd, parent=parent)
+def make_context(
+    cmd: click.Command,
+    parent: click.Context | None = None,
+) -> click.Context:
+    """Create a Click context for a command."""
+    return click.Context(cmd, parent=parent)
