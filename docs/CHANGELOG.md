@@ -6,10 +6,17 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [0.2.15] – 2026-12-27
+### Fixed:
+- Bump for tag consistency.
+
+---
+
 ## [0.2.13] – 2026-12-27
 ### Fixed:
 - Increase pyhabitat to 1.3.18.
 - Linting with isort, flake8, black
+- On PyPI: 0.2.14, erroneously
 
 ---
 
