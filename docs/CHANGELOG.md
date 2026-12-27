@@ -7,9 +7,9 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 ---
 
 ## [0.2.13] – 2026-12-27
-### Changed:
+### Fixed:
+- Increase pyhabitat to 1.3.18.
 - Linting with isort, flake8, black
-- Increase pyhabitat to 1.3.17.
 
 ---
 

@@ -555,11 +555,11 @@ wheels = [
 
 [[package]]
 name = "pyhabitat"
-version = "1.3.17"
+version = "1.3.18"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/59/07/cb828188d74cc50157db044847db89d6da079c611c156c268672405fe2dc/pyhabitat-1.3.17.tar.gz", hash = "sha256:1dfe38f0559150928bca484382aac182e9923b1f8a3c7a54e42f7ade2e8b7c84", size = 40963, upload-time = "2026-12-27T05:56:04.208Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/76/dd/39056f83d950521a2d03e68bbef308b897f88cee80900f551096fdeec1da/pyhabitat-1.3.18.tar.gz", hash = "sha256:7d8678f1db37274de3a63f9d15c97a9b25be0f266cff4142f3b5d0059308ddfb", size = 40861, upload-time = "2026-12-27T06:07:42.831Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/30/39/6266ec88bae8280da0d03faab0ad1c06b87384750829d6f9a2dc0b3e18b7/pyhabitat-1.3.17-py3-none-any.whl", hash = "sha256:215f0f9f110f29df356360d7bebe226fdb8a19b7e78b4bbfbcdb468869242159", size = 43608, upload-time = "2026-12-27T05:56:02.805Z" },
+    { url = "https://files.pythonhosted.org/packages/2b/96/77faa420d51faf8025c7d0c8fe5859acd6975a45fe40ce373822f96a2190/pyhabitat-1.3.18-py3-none-any.whl", hash = "sha256:67e222bc1110b745e0316b25ccc089122ecaee466359b6d92c4a74f4fcf0d209", size = 43555, upload-time = "2026-12-27T06:07:41.317Z" },
 ]
 
 [[package]]
@@ -758,7 +758,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "click", specifier = ">=8.1.8" },
-    { name = "pyhabitat", specifier = ">=1.3.17" },
+    { name = "pyhabitat", specifier = ">=1.3.18" },
     { name = "rich", specifier = ">=14.2.0" },
     { name = "typer", specifier = ">=0.20.0" },
 ]
