@@ -82,8 +82,8 @@ def tools_browse_exports():
     console.print(f"Opening: [bold cyan]{target_dir}[/bold cyan]")
 
     try:
-        # show_system_explorer(path=target_dir)
-        show_system_explorer(target_dir)
+        show_system_explorer(path=target_dir)
+        # show_system_explorer(target_dir)
     except Exception as e:
         console.print(f"[bold red]Error:[/bold red] {e}")
         raise typer.Exit(code=1)
@@ -106,8 +106,8 @@ def docs_command(
         # if you want to print help immediately.
         console.print(
             (
-            "[yellow]Please use either the --license flag "
-            "and/or the --readme flag to print.[/yellow]"
+                "[yellow]Please use either the --license flag "
+                "and/or the --readme flag to print.[/yellow]"
             )
         )
         return  # Typer will automatically show the help message.
