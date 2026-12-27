@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import logging
-import re
 from pathlib import Path
 
 # Setup a logger so the library can "whisper" errors without crashing the CLI

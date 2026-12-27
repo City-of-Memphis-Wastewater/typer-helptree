@@ -6,13 +6,16 @@ from __future__ import annotations
 import os
 import sys
 from importlib.resources import files
-from typing import Dict, List, Optional, Union
 
-import pyhabitat
+# from typing import Dict, List, Optional, Union
+from typing import Optional
+
 import typer
+from pyhabitat import is_in_git_repo, show_system_explorer
 from rich.console import Console
 
 from typer_helptree._version import __version__
+from typer_helptree.cli_helptree import add_typer_helptree
 
 APP_NAME = "typer-helptree"
 APP_DIR = "typer_helptree"
@@ -57,8 +60,6 @@ def main(
         raise typer.Exit(code=0)
 
 
-from typer_helptree.cli_helptree import add_typer_helptree
-
 add_typer_helptree(app=app, console=console, version=__version__, hidden=False)
 
 # Create tools sub-group
@@ -81,7 +82,8 @@ def tools_browse_exports():
     console.print(f"Opening: [bold cyan]{target_dir}[/bold cyan]")
 
     try:
-        pyhabitat.show_system_explorer(path=target_dir)
+        # show_system_explorer(path=target_dir)
+        show_system_explorer(target_dir)
     except Exception as e:
         console.print(f"[bold red]Error:[/bold red] {e}")
         raise typer.Exit(code=1)
@@ -98,15 +100,19 @@ def docs_command(
     Show docs for the package.
     """
     if not license and not readme:
-        # If no flags are provided, show the help message for the docs subcommand.
-        # Use ctx.invoke(ctx.command.get_help, ctx) if you want to print help immediately.
-        # Otherwise, the default behavior (showing help) works fine, but we'll add a message.
+        # If no flags are provided,
+        # show the help message for the docs subcommand.
+        # Use ctx.invoke(ctx.command.get_help, ctx)
+        # if you want to print help immediately.
         console.print(
-            "[yellow]Please use either the --license flag and/or the --readme flag to print.[/yellow]"
+            (
+            "[yellow]Please use either the --license flag "
+            "and/or the --readme flag to print.[/yellow]"
+            )
         )
         return  # Typer will automatically show the help message.
 
-    if pyhabitat.is_in_git_repo():
+    if is_in_git_repo():
         """This is too aggressive. But we don't expect it often. Probably worth it."""
         from typer_helptree.datacopy import ensure_data_files_for_build
 

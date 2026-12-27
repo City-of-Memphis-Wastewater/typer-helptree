@@ -51,7 +51,11 @@ def add_typer_helptree(app, console, version: str = "unknown", hidden: bool = Tr
             None,
             "--path-update",
             "-p",
-            help="Idenfity file reference to the exported SVG image in the local asset file and bump the version to match the new export. Repeatable.",
+            help=(
+                "Idenfity file reference to the exported SVG image in "
+                " the local asset file and bump the version to match the new "
+                "export. Repeatable."
+            ),
         ),
     ):
         # Ensure we use ctx.parent.command to get the main app's root command

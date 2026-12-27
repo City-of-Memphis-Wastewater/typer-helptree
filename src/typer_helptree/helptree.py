@@ -173,7 +173,10 @@ def build_help_tree(click_command: click.Command, tree_node: Tree, ctx: click.Co
             )
 
             sub_node = tree_node.add(
-                f"[bold cyan]{cmd_name}[/bold cyan] [dim](app)[/dim] - [dim]{full_description}[/dim]"
+                (
+                    f"[bold cyan]{cmd_name}[/bold cyan] "
+                    f"[dim](app)[/dim] - [dim]{full_description}[/dim]"
+                )
             )
             # cmd_ctx = click.Context(cmd)
             cmd_ctx = make_context(cmd, local_ctx)

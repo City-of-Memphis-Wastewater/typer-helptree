@@ -97,3 +97,6 @@ typeCheckingMode = "standard"
 pythonVersion = "3.9"
 venvPath = "."
 venv = ".venv"
+
+#[tool.uv.sources]
+#pyhabitat = { path = "../pyhabitat", editable = true }
