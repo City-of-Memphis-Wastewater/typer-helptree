@@ -101,6 +101,12 @@ def build_help_tree(click_command: click.Command, tree_node: Tree, ctx: click.Co
         type(click_command).__mro__,
     )
 
+    print("COMMAND:", type(click_command))
+    print("MODULE:", type(click_command).__module__)
+    print("IS GROUP:", is_group(click_command))
+    print("HAS LIST:", hasattr(click_command, "list_commands"))
+    print("HAS GET:", hasattr(click_command, "get_command"))
+
     if is_group(click_command):
         command_names = []
         group_names = []
