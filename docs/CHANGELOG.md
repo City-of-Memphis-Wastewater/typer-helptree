@@ -6,6 +6,12 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [0.2.16] – 2026-12-28
+### Fixed:
+- is_group() function now is successful for class 'typer.core.TyperGroup' after checkkng cmd instance for callable getattr  "list_commands" and "get_command" rather than the old way of checking for an imstance of click.Command
+
+---
+
 ## [0.2.15] – 2026-12-27
 ### Fixed:
 - Bump for tag consistency.
