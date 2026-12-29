@@ -5,8 +5,13 @@ from __future__ import annotations
 
 import logging
 from enum import Enum
-from typing import Any, Dict, Optional, TypeGuard
-
+from typing import (
+    Any,
+    Dict,
+    Optional,
+    Protocol,
+    TypeGuard
+)
 import click
 from rich.tree import Tree
 
@@ -14,6 +19,13 @@ from rich.tree import Tree
 #    logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
 # logger.setLevel(logging.DEBUG)
+
+
+class GroupLike(Protocol):
+    name: str | None
+
+    def list_commands(self, ctx: Any) -> list[str]: ...
+    def get_command(self, ctx: Any, name: str) -> Any: ...
 
 
 def _get_param_data(param: click.Parameter) -> Dict[str, Any]:
@@ -284,21 +296,17 @@ def build_help_data(
     return node_data
 
 
-def is_group(cmd: Any) -> bool:
+def is_group(cmd: click.Command) -> TypeGuard[GroupLike]:
     """Return whether a command supports child commands."""
     return callable(getattr(cmd, "list_commands", None)) and callable(
         getattr(cmd, "get_command", None)
     )
 
 
-# def is_group(cmd: click.Command) -> TypeGuard[click.Group]:
-#    """Return whether a Click command supports child commands."""
-#    return isinstance(cmd, click.Group)
-
-
 def make_context(
-    cmd: click.Command,
+    cmd: Any,
     parent: click.Context | None = None,
 ) -> click.Context:
     """Create a Click context for a command."""
     return click.Context(cmd, parent=parent)
+
