@@ -5,13 +5,8 @@ from __future__ import annotations
 
 import logging
 from enum import Enum
-from typing import (
-    Any,
-    Dict,
-    Optional,
-    Protocol,
-    TypeGuard
-)
+from typing import Any, Dict, Optional, Protocol, TypeGuard
+
 import click
 from rich.tree import Tree
 
@@ -309,4 +304,3 @@ def make_context(
 ) -> click.Context:
     """Create a Click context for a command."""
     return click.Context(cmd, parent=parent)
-
